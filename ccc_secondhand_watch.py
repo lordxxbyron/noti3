@@ -171,7 +171,7 @@ def check_once(args, state, ignore_patterns):
             print("\n".join(lines))
         if args.notify_start:
             ntfy(args, "40C3 watcher started", f"Watching {args.url}\n\n" +
-                 "\n".join(lines[:15]), priority="low", tags="eyes", click=args.url)
+                 "\n".join(lines[:15]), priority="high", tags="eyes", click=args.url)
         return
 
     if digest == prev_digest:
