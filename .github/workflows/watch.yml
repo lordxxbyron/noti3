@@ -25,7 +25,7 @@ jobs:
 
       - name: Check page
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_2 }}
+          NTFY_TOPIC_2: ${{ secrets.NTFY_TOPIC_2 }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN_2 }}
           EMPTY_TEXT: ${{ vars.EMPTY_TEXT }}
         run: |
