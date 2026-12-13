@@ -115,7 +115,7 @@ def fetch(url, timeout):
         return r.status, r.read().decode(charset, errors="replace")
 
 
-def ntfy(args, title, message, priority="high", tags="ticket", click=None):
+def ntfy(args, title, message, priority="urgent", tags="ticket", click=None):
     url = f"{args.server.rstrip('/')}/{args.topic}"
     headers = {
         # HTTP headers must be latin-1; strip anything else from the title
@@ -171,7 +171,7 @@ def check_once(args, state, ignore_patterns):
             print("\n".join(lines))
         if args.notify_start:
             ntfy(args, "40C3 watcher started", f"Watching {args.url}\n\n" +
-                 "\n".join(lines[:15]), priority="high", tags="eyes", click=args.url)
+                 "\n".join(lines[:15]), priority="urgent", tags="eyes", click=args.url)
         return
 
     if digest == prev_digest:
