@@ -30,8 +30,8 @@ jobs:
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN_2 }}
           EMPTY_TEXT: ${{ vars.EMPTY_TEXT }}
         run: |
-          args=(--once --notify-start --error-alert-after 6 --topic "$NTFY_TOPIC")
-          [ -n "$NTFY_TOKEN" ] && args+=(--token "$NTFY_TOKEN")
+          args=(--once --notify-start --error-alert-after 6 --topic "$NTFY_TOPIC_2")
+          [ -n "$NTFY_TOKEN" ] && args+=(--token "$NTFY_TOKEN_2")
           [ -n "$EMPTY_TEXT" ] && args+=(--empty-text "$EMPTY_TEXT")
           python3 ccc_secondhand_watch.py -v "${args[@]}"
 
